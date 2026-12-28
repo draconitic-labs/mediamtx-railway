@@ -2,7 +2,10 @@
 	admin off
 	auto_https off
 	servers {
+		# Railway's edge reaches the container from changing addresses in
+		# 100.64.0.0/10 and names the viewer in X-Real-IP.
 		trusted_proxies static private_ranges 100.64.0.0/10
+		client_ip_headers X-Real-IP X-Forwarded-For
 	}
 }
 
@@ -33,7 +36,11 @@
 		file_server
 	}
 
+	# MediaMTX ties each viewer's session to one address, so it must see the
+	# viewer's own and not the edge's. Otherwise playback stops with a 401.
 	handle {
-		reverse_proxy 127.0.0.1:8888
+		reverse_proxy 127.0.0.1:8888 {
+			header_up X-Forwarded-For {client_ip}
+		}
 	}
 }
