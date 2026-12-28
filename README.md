@@ -4,9 +4,7 @@ Your own live video server. Send a stream from OBS, ffmpeg or a camera encoder, 
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/m-RHJ6?referralCode=x2gY4d&utm_medium=integration&utm_source=template&utm_campaign=mediamtx)
 
-The button is our referral link: a new Railway account opened through it gets $20 in credit, and Railway pays us a share of what that account spends. [The same template without the referral](https://railway.com/deploy/m-RHJ6).
-
-[MediaMTX](https://github.com/bluenviron/mediamtx) does the streaming. This repository adds what it needs to run on Railway: a password for sending video, a player page, one public address for everything, a health check, and recording to a volume.
+New Railway accounts get $20 in credit. This is a referral link, so we earn a share. [Link without referral](https://railway.com/deploy/m-RHJ6).
 
 ## Send video from OBS
 
@@ -52,7 +50,7 @@ One hour at 2.5 Mbit/s takes about 1.1 GB, so check the size of your volume firs
 
 ## What it costs to run
 
-The server used about 60 MB of memory and 1 to 2% of a processor core in our test with one 720p stream. The main cost is outgoing traffic: each viewer of a 2.5 Mbit/s stream uses about 1.1 GB an hour. Railway's current price per GB is on its [pricing page](https://railway.com/pricing).
+One 720p stream uses about 60 MB of memory and 1 to 2% of a processor core. The main cost is outgoing traffic: each viewer of a 2.5 Mbit/s stream uses about 1.1 GB an hour. Railway's current price per GB is on its [pricing page](https://railway.com/pricing).
 
 ## Limits
 
@@ -69,6 +67,6 @@ docker run -e PUBLISH_PASSWORD=change-me-please -p 8080:8080 -p 1935:1935 -v rec
 
 ## Licenses
 
-The files here are under the [MIT license](LICENSE). The image also contains [MediaMTX](https://github.com/bluenviron/mediamtx) (MIT), [Caddy](https://github.com/caddyserver/caddy) (Apache-2.0) and [hls.js](https://github.com/video-dev/hls.js) (Apache-2.0). This is a community package, not made by the MediaMTX project.
+[MIT](LICENSE). Includes [MediaMTX](https://github.com/bluenviron/mediamtx) (MIT), [Caddy](https://github.com/caddyserver/caddy) (Apache-2.0) and [hls.js](https://github.com/video-dev/hls.js) (Apache-2.0). Not affiliated with the MediaMTX project.
 
-Questions: open an issue, or ask on the template's page on Railway.
+Questions: open an issue.
