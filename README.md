@@ -2,6 +2,10 @@
 
 Your own live video server. Send a stream from OBS, ffmpeg or a camera encoder, and people watch it on a web page.
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/m-RHJ6?referralCode=x2gY4d&utm_medium=integration&utm_source=template&utm_campaign=mediamtx)
+
+The button is our referral link: a new Railway account opened through it gets $20 in credit, and Railway pays us a share of what that account spends. [The same template without the referral](https://railway.com/deploy/m-RHJ6).
+
 [MediaMTX](https://github.com/bluenviron/mediamtx) does the streaming. This repository adds what it needs to run on Railway: a password for sending video, a player page, one public address for everything, a health check, and recording to a volume.
 
 ## Send video from OBS
