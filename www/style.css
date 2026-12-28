@@ -1,0 +1,5 @@
+:root { color-scheme: dark; }
+body { margin: 0; background: #0b0c0e; color: #d7dade; font: 16px/1.5 system-ui, sans-serif; }
+main { min-height: 100vh; display: grid; place-content: center; gap: 12px; padding: 16px; box-sizing: border-box; }
+video { width: min(1280px, calc(100vw - 32px)); aspect-ratio: 16 / 9; background: #000; border-radius: 6px; }
+#status { margin: 0; min-height: 1.5em; }

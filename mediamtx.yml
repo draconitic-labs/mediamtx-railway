@@ -1,0 +1,67 @@
+# Defaults for this template. Any MediaMTX setting can be changed with an
+# MTX_ environment variable: https://mediamtx.org/docs/usage/configuration
+logLevel: info
+logDestinations: [stdout]
+
+# Used by the health check only. Not reachable from outside the container.
+api: true
+apiAddress: 127.0.0.1:9997
+
+authMethod: internal
+authInternalUsers:
+  # 0: whoever sends video. start.sh sets the password from PUBLISH_PASSWORD.
+  - user: publisher
+    pass: unset
+    ips: []
+    permissions:
+      - action: publish
+        path:
+      - action: read
+        path:
+      - action: playback
+        path:
+  # 1: viewers. Open to all unless VIEW_PASSWORD is set.
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: read
+        path:
+  # 2: the health check.
+  - user: any
+    pass:
+    ips: ["127.0.0.1", "::1"]
+    permissions:
+      - action: api
+
+# Video in: RTMP, through Railway's TCP proxy.
+rtmp: true
+rtmpAddress: :1935
+
+# RTSP over TCP, for other services in the same project.
+rtsp: true
+rtspTransports: [tcp]
+rtspAddress: :8554
+
+# Video out: HLS behind Caddy on the public domain.
+hls: true
+hlsAddress: 127.0.0.1:8888
+hlsTrustedProxies: ["127.0.0.1"]
+
+# Recordings are served behind Caddy too, to the publisher only.
+playback: true
+playbackAddress: 127.0.0.1:9996
+playbackTrustedProxies: ["127.0.0.1"]
+
+# These need UDP, which Railway does not route.
+webrtc: false
+srt: false
+moq: false
+
+pathDefaults:
+  record: false
+  recordPath: /data/recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+  recordDeleteAfter: 1d
+
+paths:
+  all_others:
