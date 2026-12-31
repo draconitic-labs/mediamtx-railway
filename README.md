@@ -2,9 +2,9 @@
 
 Your own live video server. Send a stream from OBS, ffmpeg or a camera encoder, and people watch it on a web page.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/m-RHJ6?referralCode=x2gY4d&utm_medium=integration&utm_source=template&utm_campaign=mediamtx)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mediamtx-live-streaming?referralCode=x2gY4d&utm_medium=integration&utm_source=template&utm_campaign=mediamtx)
 
-New Railway accounts get $20 in credit. This is a referral link, so we earn a share. [Link without referral](https://railway.com/deploy/m-RHJ6).
+New Railway accounts get $20 in credit. This is a referral link, so we earn a share. [Link without referral](https://railway.com/deploy/mediamtx-live-streaming).
 
 ## Send video from OBS
 
